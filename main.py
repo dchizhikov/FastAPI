@@ -28,3 +28,4 @@ def login_page():
 
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
+app.post("/login", response_model=TokenOut)(login)
