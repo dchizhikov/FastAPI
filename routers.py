@@ -1,11 +1,12 @@
 from fastapi import Depends, HTTPException
-from sqlalchemy.orm import Session
+from fastapi.responses import JSONResponse
+from fastapi.security import OAuth2PasswordRequestForm
+from pydantic import BaseModel
+from auth import create_access_token
 
+from sqlalchemy.orm import Session
 import models
 from database import get_db
-
-from fastapi.responses import JSONResponse
-from pydantic import BaseModel
 
 class EchoIn(BaseModel):
     data: str
@@ -13,16 +14,23 @@ class EchoIn(BaseModel):
 async def echo(payload: EchoIn):
     return JSONResponse({"echo": payload.data})
 
-
 def get_user(username: str, db: Session = Depends(get_db)):
     user = db.query(models.User).filter(models.User.username == username).first()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
     return {"id": user.id, "username": user.username, "is_active": user.is_active}
 
-
 def root():
     return {"message": "Hello World!"}
 
 def health():
     return {"status": "healthy"}
+
+@router.post("/login", response_model=TokenOut)
+def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.username == form.username).first()
+    if user is None or not user.is_active:
+        raise HTTPException(status_code=401, detail="Incorrect username or password")
+    if not verify_password(form.password, user.password_hash):
+        raise HTTPException(status_code=401, detail="Incorrect username or password")
+    return TokenOut(access_token=create_access_token(user.username))
