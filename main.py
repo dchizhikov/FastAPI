@@ -20,12 +20,9 @@ app.get("/health")(health)
 app.post("/echo")(echo)
 app.get("/users/{username}")(get_user)
 
-app.include_router(router)
-
 @app.get("/", include_in_schema=False)
 def login_page():
     return FileResponse("static/login.html")
-
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 app.post("/login", response_model=TokenOut)(login)
