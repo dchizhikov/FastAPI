@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel
 from schemas import TokenOut
-from auth import create_access_token
+from auth import create_access_token, verify_password
 
 from sqlalchemy.orm import Session
 import models
