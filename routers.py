@@ -1,8 +1,28 @@
+from fastapi import Depends, HTTPException
+from sqlalchemy.orm import Session
+
+import models
+from database import get_db
+
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+
+class EchoIn(BaseModel):
+    data: str
+
+async def echo(payload: EchoIn):
+    return JSONResponse({"echo": payload.data})
+
+
+def get_user(username: str, db: Session = Depends(get_db)):
+    user = db.query(models.User).filter(models.User.username == username).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return {"id": user.id, "username": user.username, "is_active": user.is_active}
+
+
 def root():
     return {"message": "Hello World!"}
 
 def health():
     return {"status": "healthy"}
-
-async def echo(data):
-    return JSONResponse({"echo": data})
