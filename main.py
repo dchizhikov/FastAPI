@@ -1,8 +1,9 @@
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy.orm import Session
+from schemas import TokenOut
 
+from sqlalchemy.orm import Session
 import models
 from database import Base, engine, get_db
 
