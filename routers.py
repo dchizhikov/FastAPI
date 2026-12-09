@@ -26,7 +26,6 @@ def root():
 def health():
     return {"status": "healthy"}
 
-@router.post("/login", response_model=TokenOut)
 def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     user = db.query(User).filter(User.username == form.username).first()
     if user is None or not user.is_active:
