@@ -8,6 +8,7 @@ from auth import create_access_token, verify_password
 from sqlalchemy.orm import Session
 import models
 from database import get_db
+from models import User
 
 class EchoIn(BaseModel):
     data: str
