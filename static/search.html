@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск вакансий</title>
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/static/search.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/cabinet">← Кабинет</a>
+  <h2>Поиск вакансий</h2>
+
+  <form id="search-form">
+    <input id="q" placeholder="Что искать: python, кладовщик…" required>
+    <input id="city" placeholder="Город (необязательно)">
+    <div class="row">
+      <input id="salary_from" type="number" min="0" placeholder="Зарплата от">
+      <input id="salary_to" type="number" min="0" placeholder="до">
+    </div>
+    <button type="submit">Найти</button>
+  </form>
+
+  <p class="status" id="status"></p>
+  <div id="results"></div>
+  <p class="src-note">Источники: «Работа России» (trudvsem.ru), SuperJob</p>
+</div>
+<script src="/static/search.js"></script>
+</body>
+</html>
