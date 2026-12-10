@@ -18,6 +18,9 @@
 - Вакансии обогащаются координатами для отображения на карте (`/map`).
 - Swagger-документация: `/docs`.
 
+![Sequence diagram](https://raw.githubusercontent.com/dchizhikov/FastAPI/main/docs/uml_sd_search.png)
+*Последовательность вызовов при поиске вакансий (PlantUML)*
+
 ## Стек
 
 - Python 3.12, FastAPI, Uvicorn
