@@ -1,5 +1,5 @@
 from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from schemas import TokenOut
 
@@ -31,3 +31,5 @@ app.post("/login", response_model=TokenOut)(login)
 
 app.get("/map", include_in_schema=False)(lambda: FileResponse("static/map.html"))
 app.get("/api/map/points")(map_points)
+
+app.get("/cabinet", include_in_schema=False)(cabinet_page)
