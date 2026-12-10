@@ -1,0 +1,108 @@
+/* ---------- Карта вакансий ---------- */
+body {
+  margin: 0;
+  font: 13px/1.4 sans-serif;
+}
+
+#map {
+  position: absolute;
+  left: 300px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d5a100;
+  border: 2px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+  transition: transform .12s;
+}
+
+.pin:hover {
+  transform: scale(1.4);
+}
+
+#global-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: #fff;
+  border: 1px solid #d5a100;
+  border-radius: 4px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  display: none;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  z-index: 9999;
+  user-select: none;
+}
+
+#sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  background: rgba(255, 255, 255, .96);
+  z-index: 9000;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, .2);
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar h3 {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+#search {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eee;
+}
+
+#search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.item {
+  padding: 8px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.item:hover {
+  background: #fff8e1;
+}
+
+.item .t {
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.item .s {
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  #sidebar { width: 220px }
+  #map { left: 220px }
+}
