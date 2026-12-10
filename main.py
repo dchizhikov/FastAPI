@@ -12,6 +12,7 @@ Base.metadata.create_all(bind=engine)  # users при старте, если н�
 #from html_templates import login_page
 from auth import get_current_user
 from routers import *
+from map import map_points
 
 app = FastAPI(dependencies=[Depends(get_current_user)])
 
@@ -27,3 +28,6 @@ def login_page():
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 app.post("/login", response_model=TokenOut)(login)
+
+app.get("/map", include_in_schema=False)(lambda: FileResponse("static/map.html"))
+app.get("/api/map/points")(map_points)
