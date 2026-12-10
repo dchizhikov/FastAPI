@@ -34,7 +34,7 @@ async function doLogin(e) {
       "; path=/; max-age=86400; SameSite=Lax; Secure";
 
     console.log("Cookie set successfully:", document.cookie);
-    window.location.href = "/docs";
+    window.location.href = "/cabinet";
   } catch (error) {
     msg.textContent = "Произошла ошибка: " + error.message;
     console.error("Login error:", error);
