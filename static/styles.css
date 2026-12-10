@@ -1,0 +1,52 @@
+/* ---------- Общее ---------- */
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+  background: #f4f5f7;
+}
+
+/* ---------- Форма входа ---------- */
+form {
+  background: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+  width: 280px;
+}
+
+h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #4f46e5;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4338ca;
+}
+
+#msg {
+  color: #c00;
+  font-size: 14px;
+  min-height: 18px;
+  text-align: center;
+}
