@@ -1,5 +1,5 @@
-from fastapi import Depends, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi import Depends, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel
 from schemas import TokenOut
@@ -35,3 +35,8 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
     if not verify_password(form.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Incorrect username or password")
     return TokenOut(access_token=create_access_token(user.username))
+
+def cabinet_page(request: Request):
+    if not request.cookies.get("access_token"):
+        return RedirectResponse("/", status_code=302)
+    return FileResponse("static/cabinet.html")
