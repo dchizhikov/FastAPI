@@ -11,14 +11,14 @@ from models import User
 
 SECRET_KEY = os.environ["SECRET_KEY"]
 ALGORITHM = "HS256"
-TOKEN_EXPIRE_MINUTES = 30
+TOKEN_EXPIRE_MINUTES = 1440  # 24 часа — синхронно с кукой в login.html
 
 # auto_error=False: если заголовка Authorization нет — не падаем сразу,
 # сначала смотрим, не публичный ли это путь
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login", auto_error=False)
 
 # пути, доступные без токена
-PUBLIC_PATHS = {"/", "/login"}
+PUBLIC_PATHS = {"/", "/login", "/openapi.json"}
 
 
 def create_access_token(username: str) -> str:
@@ -33,9 +33,12 @@ def get_current_user(
     request: Request,
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db),
-) -> User:
+) -> User | None:
+    path = request.url.path
+
     # публичные страницы пропускаем без проверки
-    if request.url.path in PUBLIC_PATHS:
+    if path in PUBLIC_PATHS or path.startswith("/static") \
+            or path.startswith("/docs"):
         return None
 
     credentials_error = HTTPException(
@@ -43,6 +46,10 @@ def get_current_user(
         detail="Not authenticated",
         headers={"WWW-Authenticate": "Bearer"},
     )
+
+    # токен из заголовка (Swagger) ИЛИ из куки (браузер после формы)
+    if not token:
+        token = request.cookies.get("access_token")
 
     if not token:
         raise credentials_error
