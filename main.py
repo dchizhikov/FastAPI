@@ -10,7 +10,9 @@ from database import Base, engine, get_db
 Base.metadata.create_all(bind=engine)  # users при старте, если нет
 
 from auth import get_current_user
-from routers import *
+#from routers import *
+from routers.routers_auth import echo, get_user, health, login, cabinet_page, EchoIn
+
 from map import map_points
 
 app = FastAPI(dependencies=[Depends(get_current_user)])
