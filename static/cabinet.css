@@ -1,0 +1,57 @@
+/* ---------- Личный кабинет ---------- */
+body {
+  margin: 0;
+  font: 14px/1.5 sans-serif;
+  background: #f4f5f7;
+}
+
+.cabinet {
+  max-width: 520px;
+  margin: 80px auto 0;
+  background: #fff;
+  padding: 28px 32px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+}
+
+.cabinet h2 { margin: 0 0 4px }
+
+.cabinet .hello { color: #666; margin: 0 0 20px }
+
+.cabinet .links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.cabinet .card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.cabinet .card:hover {
+  border-color: #6F42C1;
+  box-shadow: 0 2px 10px rgba(111, 66, 193, .15);
+}
+
+.cabinet .card .ico { font-size: 24px }
+.cabinet .card .name { font-weight: bold }
+.cabinet .card .desc { font-size: 12px; color: #888 }
+
+.cabinet .logout {
+  padding: 8px 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cabinet .logout:hover { border-color: #d33; color: #d33 }
