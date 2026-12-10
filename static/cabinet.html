@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет</title>
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/static/cabinet.css">
+</head>
+<body>
+<div class="cabinet">
+  <h2>Личный кабинет</h2>
+  <p class="hello">Привет, <span id="username">друг</span>!</p>
+  <div class="links">
+    <a class="card" href="/map">
+      <span class="ico">🗺️</span>
+      <span class="name">Карта вакансий</span>
+      <span class="desc">поиск по названию, маркеры на карте</span>
+    </a>
+    <a class="card" href="/docs">
+      <span class="ico">📘</span>
+      <span class="name">Swagger UI</span>
+      <span class="desc">документация и тесты API</span>
+    </a>
+  </div>
+  <button class="logout" onclick="logout()">Выйти</button>
+</div>
+<script src="/static/cabinet.js"></script>
+</body>
+</html>
