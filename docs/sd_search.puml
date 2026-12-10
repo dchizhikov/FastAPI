@@ -1,0 +1,72 @@
+@startuml
+hide footbox
+autonumber
+'title FastAPI Auth & Vacancy Search — последовательность работы
+mainframe Поиск вакансий
+
+actor Работник as User
+participant "login.html\n(+ js)" as LoginUI
+participant "FastAPI\nmain.py" as API
+participant "routers_auth.py\nauth.py" as Auth
+participant "PostgreSQL\n(supabase)" as DB
+participant "cabinet.html" as Cabinet
+participant "search.html\n(+ js)" as SearchUI
+participant "routers_search.py" as Search
+participant "Trudvsem API" as Trud
+participant "SuperJob API" as SJ
+participant "map.py\nmap.html" as Map
+
+== Авторизация ==
+
+User -> LoginUI : вводит username / password
+LoginUI -> API : POST /login (form: username, password)
+API -> Auth : проверка учётных данных
+Auth -> DB : SELECT пользователь\n(SQLAlchemy)
+DB --> Auth : запись пользователя
+Auth --> API : verify_password()
+
+alt учётные данные верны
+    Auth --> API : create_access_token (JWT)
+    API --> LoginUI : 200 TokenOut (access_token)
+    LoginUI --> User : сохранение токена (cookie)
+else ошибка
+    API --> LoginUI : 401 Unauthorized
+end
+
+== Личный кабинет ==
+
+User -> Cabinet : GET /cabinet (access_token в cookie)
+API -> Auth : get_current_user(token)
+Auth --> API : пользователь аутентифицирован
+API --> Cabinet : страница кабинета
+Cabinet --> User : карточки сервисов,\nв т.ч. «Поиск вакансий»
+
+== Поиск вакансий ==
+
+User -> SearchUI : GET /search
+API -> Auth : get_current_user(token)
+API --> SearchUI : static/search.html
+
+SearchUI -> Search : GET /api/search\n(q, city, salary_from, salary_to, limit)
+Search -> Search : валидация запроса\n(пустой q -> 422)
+
+par Trudvsem
+    Search -> Trud : GET opendata.trudvsem.ru\n/api/v1/vacancies?text=...
+    Trud --> Search : вакансии (JSON)
+else SuperJob
+    Search -> SJ : GET api.superjob.ru/2.0/vacancies\n(X-Api-App-Id: SUPERJOB_KEY)
+    SJ --> Search : вакансии (JSON)
+end
+
+Search -> Search : нормализация полей,\nопределение координат города,\nдедупликация
+Search --> SearchUI : {count, items[], errors[]}
+SearchUI --> User : список вакансий\n(зарплата, работодатель, город, ссылка)
+
+== Карта ==
+
+SearchUI -> Map : GET /api/map/points
+Map -> Map : геоданные вакансий\n(lat, lng, approx)
+Map --> SearchUI : точки для карты
+SearchUI --> User : карта вакансий
+
+@enduml
