@@ -27,3 +27,9 @@ app.get("/health")(health)
 app.get("/map", include_in_schema=False)(lambda: FileResponse("static/map.html"))
 app.get("/api/map/points")(map_points)
 app.get("/users/{username}")(get_user)
+
+
+from routers.routers_search import search_page, api_search
+
+app.get("/search", include_in_schema=False)(search_page)
+app.get("/api/search")(api_search)
