@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for fastapi-auth on 2026-12-09T05:33:41Z
+# fly.toml app configuration file generated for vacancium on 2026-12-11T19:17:43Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'fastapi-auth'
+app = 'vacancium'
 primary_region = 'iad'
 
 [build]
