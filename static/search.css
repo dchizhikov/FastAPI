@@ -4,9 +4,16 @@ body {
   background: #f4f5f7;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 .wrap {
   max-width: 640px;
-  margin: 40px auto 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 16px auto 0;
   background: #fff;
   padding: 28px 32px;
   border-radius: 10px;
@@ -28,7 +35,9 @@ body {
 }
 
 #search-form input {
-  padding: 8px 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
   border: 1px solid #ccc;
   border-radius: 6px;
 }
@@ -36,6 +45,12 @@ body {
 #search-form .row {
   display: flex;
   gap: 10px;
+}
+
+#search-form .row input {
+  width: auto;
+  flex: 1;
+  min-width: 0;
 }
 
 #search-form button {
@@ -80,4 +95,17 @@ body {
   margin-top: 24px;
   font-size: 11px;
   color: #aaa;
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    margin: 12px 8px 0;
+    padding: 14px;
+  }
+  #search-form .row {
+    flex-wrap: wrap;
+  }
+  #search-form .row input {
+    flex: 1 1 45%;
+  }
 }
