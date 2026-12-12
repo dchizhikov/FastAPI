@@ -1,4 +1,4 @@
-# FastAPI Auth & Vacancy Search
+# JobinSearch ("Работа в розыске") - FastAPI Auth & Vacancy Search
 
 Веб-приложение на FastAPI: 
 - авторизация пользователей,
