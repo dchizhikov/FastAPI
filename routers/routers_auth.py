@@ -40,3 +40,9 @@ def cabinet_page(request: Request):
     if not request.cookies.get("access_token"):
         return RedirectResponse("/", status_code=302)
     return FileResponse("static/cabinet.html")
+
+async def auth_exception_handler(request: Request, exc: HTTPException):
+    # Браузер (ждёт HTML) — редирект на форму логина; API-клиенты — честный JSON
+    if "text/html" in request.headers.get("accept", ""):
+        return RedirectResponse(url=f"/?next={request.url.path}", status_code=303)
+    return JSONResponse(status_code=401, content={"detail": "Not authenticated"})
