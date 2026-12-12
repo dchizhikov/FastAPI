@@ -4,8 +4,7 @@ import statistics
 STEP_DEG = 0.00025  # ~25 метров в широте
 
 def fetch_vacancies(q: str | None, area: int = 1) -> list[dict]:
-    """Единственное место, откуда приходят данные.
-    Сейчас — заглушка. Сюда же встанет вызов api.hh.ru."""
+    """Приходят данные. Сейчас — заглушка. Вызов api - для hh.ru и иных."""
 
     # --- ЗАГЛУШКА ---
     return [
@@ -21,9 +20,23 @@ def fetch_vacancies(q: str | None, area: int = 1) -> list[dict]:
         {"title": "Backend-разработчик", "salary": None,
          "employer": "Ozon", "url": "#", "city": "Москва",
          "lat": 55.738000, "lng": 37.515000},  # дубль координат — для проверки спирали
+
+        {"title": "Fashion Model", "salary": "PHP 45 000/month",
+         "employer": "Manila Casting Agency", "url": "#", "city": "Manila",
+         "lat": 14.599500, "lng": 120.984200},
+        {"title": "Cook", "salary": "PHP 18 000/month",
+         "employer": "Kamba Residence", "url": "#",
+         "city": "Tayug-Tayug Village, Alaminos City",
+         "lat": 16.155400, "lng": 120.029100},
+        {"title": "Nanny", "salary": "HKD 16 000/month",
+         "employer": "Happy Kids HK", "url": "#", "city": "Hong Kong",
+         "lat": 22.319300, "lng": 114.169400},
+        {"title": "Housewife", "salary": None,
+         "employer": "Private family", "url": "#", "city": "Tel Aviv",
+         "lat": 32.085300, "lng": 34.781800},
     ]
 
-    # --- сюда встанет реальный запрос к HH ---
+    # --- реальный запрос к HH ---
     # import httpx
     # r = httpx.get("https://api.hh.ru/vacancies",
     #               params={"text": q, "area": area, "per_page": 50})
@@ -31,7 +44,7 @@ def fetch_vacancies(q: str | None, area: int = 1) -> list[dict]:
 
 
 def spread_duplicates(data: list[dict]) -> None:
-    """Точки с одинаковыми координатами раскладывает по спирали."""
+    """Точки с одинаковыми координатами - по спирали."""
     seen = {}
     for p in data:
         if p["lat"] is None:
