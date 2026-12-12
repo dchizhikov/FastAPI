@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for vacancium on 2026-12-11T19:43:52Z
+# fly.toml app configuration file generated for jobinsearch on 2026-12-12T15:32:57Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'vacancium'
+app = 'jobinsearch'
 primary_region = 'iad'
 
 [build]
