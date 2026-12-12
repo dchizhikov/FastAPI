@@ -33,3 +33,7 @@ from routers.routers_search import search_page, api_search
 
 app.get("/search", include_in_schema=False)(search_page)
 app.get("/api/search")(api_search)
+
+from routers.routers_auth import auth_exception_handler
+
+app.exception_handler(401)(auth_exception_handler)
